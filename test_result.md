@@ -167,9 +167,9 @@ backend:
   
   - task: "Delete Work API - DELETE /api/works/{id}"
     implemented: true
-    working: false
+    working: true
     file: "/app/backend/server.py"
-    stuck_count: 1
+    stuck_count: 0
     priority: "medium"
     needs_retesting: false
     status_history:
