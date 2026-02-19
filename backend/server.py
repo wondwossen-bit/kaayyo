@@ -305,10 +305,18 @@ async def search_content(q: str = Query(..., min_length=1)):
 async def delete_work(work_id: str):
     """Delete a work"""
     try:
-        result = await db.works.delete_one({"_id": ObjectId(work_id)})
+        # Validate ObjectId format
+        try:
+            obj_id = ObjectId(work_id)
+        except Exception:
+            raise HTTPException(status_code=404, detail="Work not found")
+        
+        result = await db.works.delete_one({"_id": obj_id})
         if result.deleted_count == 0:
             raise HTTPException(status_code=404, detail="Work not found")
         return {"message": "Work deleted successfully"}
+    except HTTPException:
+        raise
     except Exception as e:
         logging.error(f"Error deleting work: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
