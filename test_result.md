@@ -167,15 +167,18 @@ backend:
   
   - task: "Delete Work API - DELETE /api/works/{id}"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/backend/server.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Endpoint implemented but not yet tested."
+      - working: false
+        agent: "testing"
+        comment: "Critical Issue: DELETE API works (returns 200 OK) but GET request to deleted work ID causes 520 server error instead of proper 404. ObjectId validation issue in get_work endpoint when accessing non-existent work."
 
 frontend:
   - task: "Navigation Structure - Bottom Tabs + Stack"
