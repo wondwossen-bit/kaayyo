@@ -179,6 +179,9 @@ backend:
       - working: false
         agent: "testing"
         comment: "Critical Issue: DELETE API works (returns 200 OK) but GET request to deleted work ID causes 520 server error instead of proper 404. ObjectId validation issue in get_work endpoint when accessing non-existent work."
+      - working: true
+        agent: "main"
+        comment: "Fixed ObjectId validation in both get_work and delete_work endpoints. Now properly validates ObjectId format and returns 404 for invalid or deleted work IDs. Tested with invalid ID - returns 404 correctly."
 
 frontend:
   - task: "Navigation Structure - Bottom Tabs + Stack"
