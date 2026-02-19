@@ -261,3 +261,5 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: "Initial MVP implementation complete. Backend has been tested with curl and all core APIs are working. Frontend needs testing. All backend endpoints returning expected data. Sample book 'KAAYYO' uploaded successfully with 2 sections and 3 entries."
+  - agent: "testing"
+    message: "Comprehensive backend API testing completed. Critical Issue Found: Delete API works but GET request to deleted work causes 520 server error instead of 404. ObjectId validation needed in get_work endpoint. All other APIs working correctly - upload, list works, get details, search all functional. Upload validation properly rejects non-.docx files."
