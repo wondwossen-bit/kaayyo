@@ -229,7 +229,13 @@ async def get_works():
 async def get_work(work_id: str):
     """Get a specific work with all sections and entries"""
     try:
-        work = await db.works.find_one({"_id": ObjectId(work_id)})
+        # Validate ObjectId format
+        try:
+            obj_id = ObjectId(work_id)
+        except Exception:
+            raise HTTPException(status_code=404, detail="Work not found")
+        
+        work = await db.works.find_one({"_id": obj_id})
         if not work:
             raise HTTPException(status_code=404, detail="Work not found")
         
@@ -246,6 +252,8 @@ async def get_work(work_id: str):
             ],
             created_at=work['created_at']
         )
+    except HTTPException:
+        raise
     except Exception as e:
         logging.error(f"Error fetching work: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
